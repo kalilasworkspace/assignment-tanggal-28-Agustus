@@ -1,0 +1,149 @@
+ <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Congratulations!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background: linear-gradient(180deg, #ffe6f2, #e6f7ff);
+      color: #333;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 2rem 1rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #ff69b4;
+      margin-bottom: .5rem;
+      animation: bounce 1.5s infinite;
+    }
+    h2 {
+      font-size: 1.5rem;
+      color: #6a5acd;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .images {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 1.5rem auto;
+      max-width: 900px;
+    }
+    .images img {
+      width: 180px;
+      height: auto;
+      border-radius: 20px;
+      box-shadow: 0 6px 12px rgba(0,0,0,.1);
+      transition: transform .3s ease;
+    }
+    .images img:hover {
+      transform: scale(1.05) rotate(2deg);
+    }
+
+    .button {
+      display: inline-block;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: .75rem 1.5rem;
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin: 1rem auto;
+      transition: background .3s;
+    }
+    .button:hover {
+      background: #ff85c1;
+    }
+
+    .hidden-message {
+      display: none;
+      font-size: 1.4rem;
+      margin-top: 1rem;
+      color: #ff4500;
+      animation: fadeIn 1s forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding: 1rem;
+      font-size: .9rem;
+      color: #555;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background-color: #ff69b4;
+      top: -10px;
+      animation: fall 3s linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(720deg); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎉 Happy Birthday Ummi JATI LESTARIII! 🎉</h1>
+    <h2>!!!IBU TERBAIK SEPANJANG MASAAA!!!</h2>
+  </header>
+
+  <section class="images">
+    <img src="WhatsApp Image 2025-08-19 at 22.10.46 (1).jpeg" alt="Cute balloons"/>
+    <img src="WhatsApp Image 2025-08-19 at 22.10.46 (2).jpeg" alt="Celebration cake"/>
+    <img src="WhatsApp Image 2025-08-19 at 22.10.46.jpeg" alt="Confetti party"/>
+  </section>
+
+  <button class="button" onclick="showMessage()">Click for a Surprise 💖</button>
+  <p id="message" class="hidden-message">✨ You’re truly special, keep shining! ✨</p>
+
+  <footer>
+    Made with 💕 just for you
+  </footer>
+
+  <script>
+    // Surprise message
+    function showMessage() {
+      document.getElementById('message').style.display = 'block';
+    }
+
+    // Confetti generator
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      document.body.appendChild(confetti);
+
+      // random color
+      const colors = ["#ff69b4", "#6a5acd", "#ff4500", "#32cd32", "#1e90ff"];
+      confetti.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+
+      // random position
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+
+      // random delay
+      confetti.style.animationDuration = (2 + Math.random()*3) + "s";
+
+      setTimeout(() => { confetti.remove(); }, 5000);
+    }
+
+    setInterval(createConfetti, 200);
+  </script>
+</body>
+</html>
